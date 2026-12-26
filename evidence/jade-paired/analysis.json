@@ -1,0 +1,330 @@
+{
+  "query": "jade paired schedule",
+  "objectId": "sha256-4ee82667682f5ee6375633eccbaa7efccc2b56942f80203541e3c0f473478f45",
+  "stateRoot": "sha256-ba3083cffc469235f3a0c60998e988fa2e0c95a61a068657f2649e9c0c75d618",
+  "searchBytes": [
+    0,
+    1588
+  ],
+  "getBytes": [
+    [
+      0,
+      1588
+    ]
+  ],
+  "csvSha256": "4a7bfa84d86835ea50e372d3ac63110ad970c3f99e07b6cf7a49e2aa8e021d75",
+  "calls": 32,
+  "decisions": 16,
+  "previews": 7,
+  "holds": 9,
+  "firstDecisionMs": "2476.21",
+  "firstPreviewMs": "2476.21",
+  "secondPreviewMs": "7811.43",
+  "lastDecisionMs": "38359.45",
+  "decisionsByReadyTime": [
+    {
+      "item": "01",
+      "decision": "preview",
+      "calls": [
+        1,
+        2
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.40",
+      "elapsedMs": "2476.21",
+      "sinceLastDecisionMs": "2476.21",
+      "windowMs": {
+        "pass1": "1368.95",
+        "other": "0.00",
+        "outside": "1.42",
+        "pass2": "1008.13",
+        "finish": "97.71"
+      }
+    },
+    {
+      "item": "02",
+      "decision": "hold",
+      "calls": [
+        3,
+        4
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.68",
+      "elapsedMs": "4796.41",
+      "sinceLastDecisionMs": "2320.20",
+      "windowMs": {
+        "pass1": "1089.79",
+        "other": "0.00",
+        "outside": "2.98",
+        "pass2": "1104.52",
+        "finish": "122.91"
+      }
+    },
+    {
+      "item": "03",
+      "decision": "preview",
+      "calls": [
+        5,
+        6
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "0.95",
+      "elapsedMs": "7811.43",
+      "sinceLastDecisionMs": "3015.02",
+      "windowMs": {
+        "pass1": "1233.34",
+        "other": "0.00",
+        "outside": "1.91",
+        "pass2": "1634.76",
+        "finish": "145.01"
+      }
+    },
+    {
+      "item": "04",
+      "decision": "preview",
+      "calls": [
+        7,
+        8
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.24",
+      "elapsedMs": "9995.94",
+      "sinceLastDecisionMs": "2184.51",
+      "windowMs": {
+        "pass1": "1018.67",
+        "other": "0.00",
+        "outside": "2.16",
+        "pass2": "1051.06",
+        "finish": "112.62"
+      }
+    },
+    {
+      "item": "05",
+      "decision": "preview",
+      "calls": [
+        9,
+        10
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "0.96",
+      "elapsedMs": "12240.98",
+      "sinceLastDecisionMs": "2245.04",
+      "windowMs": {
+        "pass1": "1064.51",
+        "other": "0.00",
+        "outside": "1.87",
+        "pass2": "1087.67",
+        "finish": "90.99"
+      }
+    },
+    {
+      "item": "06",
+      "decision": "hold",
+      "calls": [
+        11,
+        12
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.01",
+      "elapsedMs": "14411.33",
+      "sinceLastDecisionMs": "2170.35",
+      "windowMs": {
+        "pass1": "1051.86",
+        "other": "0.00",
+        "outside": "2.43",
+        "pass2": "1019.07",
+        "finish": "96.99"
+      }
+    },
+    {
+      "item": "07",
+      "decision": "hold",
+      "calls": [
+        13,
+        14
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.17",
+      "elapsedMs": "16536.52",
+      "sinceLastDecisionMs": "2125.19",
+      "windowMs": {
+        "pass1": "988.17",
+        "other": "0.00",
+        "outside": "2.31",
+        "pass2": "1028.24",
+        "finish": "106.47"
+      }
+    },
+    {
+      "item": "08",
+      "decision": "preview",
+      "calls": [
+        15,
+        16
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.69",
+      "elapsedMs": "18678.64",
+      "sinceLastDecisionMs": "2142.12",
+      "windowMs": {
+        "pass1": "1006.73",
+        "other": "0.00",
+        "outside": "3.15",
+        "pass2": "1033.34",
+        "finish": "98.90"
+      }
+    },
+    {
+      "item": "09",
+      "decision": "hold",
+      "calls": [
+        17,
+        18
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.68",
+      "elapsedMs": "20764.09",
+      "sinceLastDecisionMs": "2085.45",
+      "windowMs": {
+        "pass1": "988.08",
+        "other": "0.00",
+        "outside": "2.65",
+        "pass2": "998.25",
+        "finish": "96.47"
+      }
+    },
+    {
+      "item": "10",
+      "decision": "hold",
+      "calls": [
+        19,
+        20
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.51",
+      "elapsedMs": "23098.49",
+      "sinceLastDecisionMs": "2334.40",
+      "windowMs": {
+        "pass1": "1057.89",
+        "other": "0.00",
+        "outside": "2.65",
+        "pass2": "1089.95",
+        "finish": "183.91"
+      }
+    },
+    {
+      "item": "11",
+      "decision": "hold",
+      "calls": [
+        21,
+        22
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.41",
+      "elapsedMs": "25210.39",
+      "sinceLastDecisionMs": "2111.90",
+      "windowMs": {
+        "pass1": "977.60",
+        "other": "0.00",
+        "outside": "2.49",
+        "pass2": "1024.65",
+        "finish": "107.16"
+      }
+    },
+    {
+      "item": "12",
+      "decision": "preview",
+      "calls": [
+        23,
+        24
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.09",
+      "elapsedMs": "27409.47",
+      "sinceLastDecisionMs": "2199.08",
+      "windowMs": {
+        "pass1": "1057.40",
+        "other": "0.00",
+        "outside": "2.22",
+        "pass2": "1035.36",
+        "finish": "104.10"
+      }
+    },
+    {
+      "item": "13",
+      "decision": "hold",
+      "calls": [
+        25,
+        26
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.03",
+      "elapsedMs": "29599.83",
+      "sinceLastDecisionMs": "2190.36",
+      "windowMs": {
+        "pass1": "1006.22",
+        "other": "0.00",
+        "outside": "2.07",
+        "pass2": "1064.64",
+        "finish": "117.43"
+      }
+    },
+    {
+      "item": "14",
+      "decision": "hold",
+      "calls": [
+        27,
+        28
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.12",
+      "elapsedMs": "31714.07",
+      "sinceLastDecisionMs": "2114.24",
+      "windowMs": {
+        "pass1": "1008.91",
+        "other": "0.00",
+        "outside": "1.93",
+        "pass2": "986.65",
+        "finish": "116.75"
+      }
+    },
+    {
+      "item": "15",
+      "decision": "preview",
+      "calls": [
+        29,
+        30
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "3.44",
+      "elapsedMs": "35633.99",
+      "sinceLastDecisionMs": "3919.92",
+      "windowMs": {
+        "pass1": "1623.99",
+        "other": "0.00",
+        "outside": "11.38",
+        "pass2": "2003.26",
+        "finish": "281.29"
+      }
+    },
+    {
+      "item": "16",
+      "decision": "hold",
+      "calls": [
+        31,
+        32
+      ],
+      "interveningCalls": 0,
+      "waitBetweenPassesMs": "1.02",
+      "elapsedMs": "38359.45",
+      "sinceLastDecisionMs": "2725.46",
+      "windowMs": {
+        "pass1": "1319.06",
+        "other": "0.00",
+        "outside": "3.19",
+        "pass2": "1281.12",
+        "finish": "122.09"
+      }
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>The second preview</title>
+  <style>:root{
+  --ink:#1c2929; --muted:#586664; --hair:#c7cec9; --page:#f7f7f1;
+  --hot:#b63e15; --cool:#126660; --tint:#e2eeea; --mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --pass1:#d4552d; --pass2:#a33818; --other:#176962; --outside:#b0b9b6; --finish:#605083;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+main,.mast,footer{max-width:1056px;margin:auto;padding:0 38px}
+.mast,.identity,.actions,.choices,.titleRow,.subhead,.endcaps,footer,.refs,.scale,.legend{display:flex;align-items:center;gap:14px}
+.mast,footer,.titleRow,.endcaps,.subhead,.scale{justify-content:space-between}
+header{border-bottom:1px solid var(--hair)}
+.mast{min-height:79px;padding-top:15px;padding-bottom:15px}
+.identity{font-size:20px;letter-spacing:-.5px;line-height:1.25}
+.identity svg{flex-shrink:0}
+.actions,.refs{flex-wrap:wrap;gap:8px}
+a{color:var(--cool)}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid var(--hair);background:transparent;padding:8px 14px;font-weight:580;cursor:pointer;border-radius:6px;font-size:14px}
+button:hover,select:hover{border-color:var(--cool);background:var(--tint)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca6700;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.choices{flex-wrap:wrap;gap:26px;margin:28px 0 40px}
+.choices label{display:grid;gap:2px;min-width:128px}
+.choices label[hidden]{display:none}
+.choices label span,.eyebrow{color:var(--muted);font-size:13px;font-weight:650;letter-spacing:.05em}
+select{font-size:15px;border:0;border-radius:0;border-bottom:1px solid #9eaaa6;padding:7px 25px 7px 0}
+.titleRow{align-items:flex-end;gap:16px}
+.titleRow>div:first-child{max-width:530px}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance}
+h1{font:500 clamp(32px,4.25vw,52px)/1.04 Georgia,'Songti SC',serif;letter-spacing:-1.45px}
+:lang(zh) h1{line-height:1.18;letter-spacing:0;font-weight:650}
+.eyebrow{color:var(--cool);margin-bottom:11px}
+.hero{display:flex;align-items:baseline;gap:12px;color:var(--hot);white-space:nowrap}
+.number{font-size:clamp(52px,8.6vw,98px);font-weight:560;letter-spacing:-.07em;font-variant-numeric:tabular-nums;line-height:.98}
+.number.long{font-size:clamp(29px,4.1vw,50px);letter-spacing:-.03em}
+.seconds{font-size:24px}
+.lead{margin-top:20px;font-size:18px;max-width:860px;line-height:1.58}
+.refs{margin:25px 0 33px}
+.endcaps{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.endcaps span:last-child{text-align:right}
+.strip{display:flex;background:#e0e4df;align-items:stretch;height:82px;margin:8px 0;border-radius:5px;overflow:hidden}
+.strip button{position:relative;padding:0;flex:0 0 auto;border:0;min-width:0;overflow:hidden;white-space:nowrap;border-radius:0;color:white;font:600 14px var(--mono);box-shadow:inset -1px 0 var(--page)}
+.strip button:hover,.strip button:focus-visible{box-shadow:inset 0 0 0 3px #f1c761;outline:none;z-index:2}
+.strip button[data-kind=outside]{color:var(--ink)}
+#hint{min-height:36px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+#ledger{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:16px}
+.amount{padding:20px 12px 21px 0;min-width:0}
+.amount:not(:first-child){padding-left:18px;border-left:1px solid var(--hair)}
+.amount>span{display:block;font-size:14px;color:var(--muted);margin-bottom:7px}
+.amount b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-size:clamp(18px,2.25vw,24px);overflow-wrap:anywhere}
+.amount i,.dot,.sq{display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:.05em}
+.math{margin:14px 0 0;font:14px/1.7 var(--mono);overflow-wrap:anywhere}
+.compare,.sources{border-top:2px solid var(--ink);padding-top:22px;margin-top:50px}
+.subhead{flex-wrap:wrap;align-items:baseline}
+h2{font-size:clamp(22px,2.65vw,28px);font-weight:620;line-height:1.25;letter-spacing:-.6px}
+#clock{color:var(--hot);font:600 22px var(--mono)}
+#readout,#lineage,#scope,#proofnote,details p{margin:12px 0;color:var(--muted);max-width:850px}
+.scale{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+#cursor{flex:1;min-width:70px;accent-color:var(--hot);height:36px;cursor:pointer}
+.trackrow{padding:12px 0;display:grid;grid-template-columns:205px 1fr 132px;align-items:center;gap:20px;border-bottom:1px solid var(--hair)}
+.trackrow>button{text-align:left;background:none;border:0;padding:5px 0;border-radius:0;font-size:15px;font-weight:550}
+.trackrow>button[aria-pressed=true]{color:var(--cool);font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.trackrow>button:hover{color:var(--hot)}
+.trackrow>span{text-align:right;font-size:15px;font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:42px;position:relative;background:linear-gradient(transparent calc(50% - 1px),var(--hair) 50%,transparent calc(50% + 1px))}
+.track .dot,.track .sq{position:absolute;margin:0;top:50%;transform:translate(-50%,-50%)}
+.dot{background:var(--cool);border-radius:50%}
+.sq{background:var(--page);border:2px solid #67607d}
+.past{background:var(--tint);height:100%;border-right:2px solid var(--hot)}
+.legend{gap:0;margin-top:18px;font-size:14px}
+.legend .sq{margin-left:20px}
+details{border-top:1px solid var(--hair);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+pre{max-width:100%;background:#e9ece6;color:var(--ink);padding:18px;overflow:auto;font:14px/1.7 var(--mono)}
+.scroll{overflow:auto;max-height:400px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--hair);white-space:nowrap;text-align:right}
+th{background:var(--page);position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+tr.selected{background:var(--tint)}
+td button{font:inherit;border:none;padding:2px 0;color:var(--cool);text-decoration:underline}
+footer{border-top:1px solid var(--hair);padding-top:25px;padding-bottom:55px;margin-top:38px;color:var(--muted);font-size:14px}
+#error{padding:12px;background:#f9ded2;color:#912408;margin:0 0 24px}
+.a11y{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:790px){
+  main,.mast,footer{padding-left:22px;padding-right:22px}
+  .choices{gap:16px;margin:24px 0 32px}
+  .choices label{min-width:90px}
+  .titleRow{flex-direction:column;align-items:flex-start}
+  .number{font-size:73px}
+  .trackrow{grid-template-columns:1fr 128px;gap:6px}
+  .trackrow .track{grid-row:2;grid-column:1/-1}
+  .amount:not(:first-child){padding-left:8px}
+  .amount>span{font-size:13px}
+}
+@media(max-width:640px){
+  .mast{flex-wrap:wrap;gap:12px}
+  .identity{font-size:18px}
+  .choices{display:grid;grid-template-columns:1fr auto;gap:14px}
+  .choices label:first-child{grid-column:1/-1}
+  .choices label select{min-width:0;width:100%}
+  .lead{font-size:16px}
+  .refs{margin-bottom:24px}
+  .refs button,.actions button{font-size:13px;padding:8px 10px}
+  .endcaps{font-size:13px;align-items:flex-end}
+  .strip{height:62px}
+  #ledger{display:block}
+  .amount,.amount:not(:first-child){display:flex;justify-content:space-between;align-items:center;padding:7px 0;border:0}
+  .amount>span{margin:0;font-size:15px}
+  .amount b{font-size:18px}
+  #clock{font-size:18px}
+  .compare,.sources{margin-top:36px}
+  .math{font-size:13px}
+}
+@media print{body{background:white}.actions,.refs,.scale,footer a{display:none}.compare,.sources,#ledger{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="mast">
+      <div class="identity"><svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><rect width="7" height="26" rx="1" fill="#bd431b"/><rect x="10" y="7" width="19" height="12" rx="1" fill="#146862"/><rect x="32" width="7" height="26" rx="1" fill="#bd431b"/></svg>
+      <strong data-i="mast"></strong></div>
+      <div class="actions"><button id="import" data-i="import"></button><input type="file" id="file" accept=".csv,text/csv" hidden><button id="lang"></button></div>
+    </div>
+  </header>
+  <main>
+    <div class="choices">
+      <label><span data-i="story"></span>
+        <select id="story">
+          <option value="harbor" data-i="harbor"></option>
+          <option value="jade" data-i="jade"></option>
+          <option value="local" data-i="local" disabled hidden></option>
+        </select>
+      </label>
+      <label id="schedrow"><span data-i="schedule"></span>
+        <select id="order">
+          <option value="lead" data-i="lead"></option>
+          <option value="paired" data-i="paired"></option>
+          <option value="batch" data-i="batch"></option>
+        </select>
+      </label>
+      <label><span data-i="item"></span><select id="item"></select></label>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <article>
+      <div class="titleRow"><div><p class="eyebrow" id="context"></p><h1 id="headline"></h1></div><div class="hero"><span class="number" id="elapsed"></span><span class="seconds" data-i="seconds"></span></div></div>
+      <p class="lead" id="line"></p>
+      <div class="refs" id="refs" role="group">
+        <button data-ref="previous" data-i="previous"></button>
+        <button data-ref="preview" data-i="prior"></button>
+        <button data-ref="origin" data-i="origin"></button>
+      </div>
+      <section aria-labelledby="interval-heading">
+        <h2 id="interval-heading" class="a11y" data-i="interval"></h2>
+        <div class="endcaps"><span id="left"></span><span id="right"></span></div>
+        <div class="strip" id="strip"></div>
+        <div id="hint" aria-live="polite"></div>
+        <div id="ledger"></div>
+        <p id="check" class="math"></p>
+      </section>
+    </article>
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="subhead"><h2 id="compare-title" data-i="compare"></h2><output for="cursor" id="clock"></output></div>
+      <p id="readout"></p>
+      <div class="scale"><span>0</span><input type="range" id="cursor" min="0" step="1"><span id="max"></span></div>
+      <div id="plot"></div>
+      <div class="legend"><span class="dot"></span><span data-i="preview"></span><span class="sq"></span><span data-i="hold"></span></div>
+      <p id="scope"></p>
+    </section>
+    <section class="sources" aria-labelledby="source-title">
+      <div class="subhead"><h2 id="source-title" data-i="source"></h2>
+        <div class="actions"><button id="save" data-i="save"></button><button id="breakdown" data-i="breakdown"></button></div>
+      </div>
+      <p id="lineage"></p>
+      <details id="proof"><summary data-i="proof"></summary><p id="proofnote"></p><pre id="pins"></pre></details>
+      <details><summary data-i="all"></summary><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></details>
+      <details id="format"><summary data-i="format"></summary><p data-i="formatnote"></p>
+      <pre id="template"></pre><p data-i="privacy"></p></details>
+    </section>
+  </main>
+  <footer><span data-i="footer"></span><a href="#" data-i="top"></a></footer>
+  <script>
+// One tick = 0.01 ms. Keep the precision of the measured endpoints.
+// This module also runs in the static explorer.
+const columns = 'call,item,pass,sent_ms,arrived_ms,ready_ms,decision'
+const ms = ticks => (ticks / 100).toFixed(2)
+
+function ticks(value, row) {
+  if (!/^(?:0|[1-9]\d{0,9})(?:\.\d{1,2})?$/.test(value)) {
+    throw new Error('Row ' + row + ' requires unsigned times in ms with at most two decimals.')
+  }
+  const [whole, fraction = ''] = value.split('.')
+  return Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
+}
+
+function csvFromText(text) {
+  const data = text.split(/\r?\n~~~csv\r?\n/)
+  if (data.length !== 2 || !/\r?\n~~~\s*$/.test(data[1])) {
+    throw new Error('Expected one complete CSV block.')
+  }
+  return data[1].replace(/\r?\n~~~\s*$/, '') + '\n'
+}
+
+function parseCSV(source) {
+  const lines = source.replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/)
+  if (lines.shift() !== columns) throw new Error('Required header is ' + columns)
+  if (!lines.length || lines.length > 2000) throw new Error('Provide 1 to 1,000 complete pairs.')
+  const calls = []
+  const first = new Map()
+  const items = []
+  let cursor = 0
+  for (const [i, line] of lines.entries()) {
+    const row = i + 2
+    const fields = line.split(',')
+    const [n, id, pass, sent, arrived, ready, decision] = fields
+    const fail = message => { throw new Error('Row ' + row + ' — ' + message) }
+    if (fields.length !== 7 || n !== String(i + 1)) fail('Use seven columns and consecutive calls starting at 1.')
+    if (!/^\d{1,6}$/.test(id) || !/^[12]$/.test(pass)) fail('Use a numeric item ID and pass 1 or 2.')
+    const start = ticks(sent, row)
+    const end = ticks(arrived, row)
+    if (start < cursor || end < start) fail('Timestamps must increase along a single serial worker.')
+    const call = { number: i + 1, id, pass: Number(pass), start, end }
+    if (pass === '1') {
+      if (first.has(id) || ready || decision) fail('Pass one needs a new item and two empty final columns.')
+      first.set(id, call)
+      cursor = end
+    } else {
+      if (!first.get(id) || !['preview', 'hold'].includes(decision)) {
+        fail('Pass two needs one earlier first pass and a preview or hold decision.')
+      }
+      const at = ticks(ready, row)
+      if (at < end) fail('The result cannot be ready before the second arrival.')
+      items.push({ id, first: first.get(id), second: call, at, decision })
+      first.set(id, null)
+      cursor = at
+    }
+    calls.push(call)
+  }
+  if (first.size !== items.length) throw new Error('Every item needs one pass of each kind.')
+  return { calls, items, duration: cursor }
+}
+
+function explain(run, id) {
+  const index = run.items.findIndex(item => item.id === id)
+  if (index === -1) throw new Error('Unknown item ID ' + id)
+  const item = run.items[index]
+  const { first, second, at } = item
+  const work = call => call.end - call.start
+  const between = run.calls.slice(first.number, second.number - 1)
+  const wait = second.start - first.end
+  const busy = between.reduce((total, call) => total + work(call), 0)
+  const finalize = at - second.end
+  const parts = [first.start, work(first), busy, wait - busy, work(second), finalize]
+  if (parts.some(n => n < 0) || parts.reduce((sum, x) => sum + x, 0) !== at) {
+    throw new Error('Intervals do not partition the elapsed time.')
+  }
+  const previous = run.items[index - 1]
+  const priorPreview = run.items.slice(0, index).findLast(row => row.decision === 'preview')
+  return {
+    ...item, between, wait, parts,
+    previous, sinceDecision: at - (previous?.at ?? 0),
+    priorPreview, sincePreview: at - (priorPreview?.at ?? 0)
+  }
+}
+
+// Intersect calls with any selected ready-to-ready interval. An item's
+// first pass can be entirely outside it. Never charge that pass twice.
+function windowDetail(run, id, type = 'previous') {
+  const x = explain(run, id)
+  if (!['origin', 'previous', 'preview'].includes(type)) throw new Error('Bad reference.')
+  const from = type === 'origin' ? null : type === 'preview' ? x.priorPreview : x.previous
+  const left = from?.at ?? 0
+  const right = x.at
+  const segments = []
+  function add(kind, start, end, call) {
+    const a = Math.max(left, start)
+    const b = Math.min(right, end)
+    if (b > a) segments.push({ kind, start: a, end: b, call })
+  }
+  let cursor = left
+  for (const call of run.calls) {
+    if (call.end <= left) continue
+    if (call.start >= x.second.end && call.number > x.second.number) break
+    add('outside', cursor, call.start)
+    add(call.id === id ? 'pass' + call.pass : 'other', call.start, call.end, call)
+    cursor = call.end
+  }
+  add('finish', x.second.end, right)
+  const totals = { pass1: 0, other: 0, outside: 0, pass2: 0, finish: 0 }
+  for (const seg of segments) totals[seg.kind] += seg.end - seg.start
+  if (Object.values(totals).reduce((sum, x) => sum + x, 0) !== right - left) {
+    throw new Error('Interval sum does not match the selected window.')
+  }
+  return { left, right, from, segments, totals }
+}
+
+function summarize(run) {
+  const { calls, items, duration } = run
+  const previews = items.filter(x => x.decision === 'preview')
+  return {
+    calls: calls.length, decisions: items.length, previews: previews.length, holds: items.length - previews.length,
+    firstDecisionMs: ms(items[0].at),
+    firstPreviewMs: previews[0] ? ms(previews[0].at) : null,
+    secondPreviewMs: previews[1] ? ms(previews[1].at) : null,
+    lastDecisionMs: ms(duration)
+  }
+}
+
+const catalogue = {"pin":{"byteSha256":"d2233f7430cff52bca3c2955bc621dadbd6f363d032b17f1501034d62eb486f0","stateRoot":"sha256-ba3083cffc469235f3a0c60998e988fa2e0c95a61a068657f2649e9c0c75d618"},"runs":{"harbor-lead":{"query":"harbor lead schedule","objectId":"sha256-47ad237c589780d7915ff60e41ba74e1d9ca81f26d248f0cab91cd9214b21bbe","searchBytes":[0,1600],"getBytes":[[0,1600],[1600,1894]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.02,1595.63,,\n2,01,2,1597.08,2967.87,3125.88,preview\n3,02,1,3127.30,4475.79,,\n4,03,1,4482.07,5870.93,,\n5,04,1,5872.88,7233.06,,\n6,05,1,7234.19,8606.44,,\n7,06,1,8607.99,10016.88,,\n8,07,1,10018.03,11450.45,,\n9,08,1,11451.85,12850.00,,\n10,09,1,12850.98,14263.30,,\n11,10,1,14264.76,15577.65,,\n12,11,1,15579.16,17195.28,,\n13,12,1,17196.81,18616.38,,\n14,13,1,18622.03,19985.27,,\n15,14,1,19986.32,21275.47,,\n16,15,1,21277.08,23208.16,,\n17,16,1,23209.73,24987.71,,\n18,17,1,24989.06,26390.17,,\n19,18,1,26391.53,27779.91,,\n20,19,1,27781.99,29186.67,,\n21,20,1,29188.09,30593.32,,\n22,02,2,30605.53,32081.47,32234.41,preview\n23,03,2,32235.48,33507.26,33634.01,preview\n24,04,2,33635.87,34913.43,35067.17,preview\n25,05,2,35069.39,36345.27,36457.19,preview\n26,06,2,36458.11,37728.95,37846.24,hold\n27,07,2,37847.60,39108.44,39227.74,hold\n28,08,2,39228.98,41986.10,42629.42,preview\n29,09,2,42631.89,44637.36,44781.82,preview\n30,10,2,44782.74,46323.16,46764.11,preview\n31,11,2,46765.29,48552.29,48979.63,hold\n32,12,2,48991.64,51145.47,51321.33,hold\n33,13,2,51322.91,52761.05,53053.64,hold\n34,14,2,53070.27,54989.94,55287.57,hold\n35,15,2,55289.06,57365.38,57516.96,hold\n36,16,2,57517.84,58846.38,59007.18,hold\n37,17,2,59008.07,60377.97,60545.09,hold\n38,18,2,60552.81,61946.96,62087.69,preview\n39,19,2,62088.41,63311.07,63462.21,hold\n40,20,2,63464.12,64815.24,64932.97,hold\n","csvSha256":"1428bfdde2847932c3e531dbff6f7f08eb025f7fdbd7cedefdede2a83f500c7e","receiptId":"qr_47c8afb34d9a4c8ba8ac5c18","bundleSha256":"sha256-6661e35d807f97fab4631ecf291347565c513b5b42dd885842b1cea84bdeba57"},"harbor-paired":{"query":"harbor paired schedule","objectId":"sha256-c5607d89a54ffe225ee4f0395c8da68e03dd9b1de65ea4409c87c319c87d60dc","searchBytes":[0,1600],"getBytes":[[0,1600],[1600,1869]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.02,1776.58,,\n2,01,2,1781.59,3224.36,3394.71,preview\n3,02,1,3395.43,4687.59,,\n4,02,2,4693.17,6068.52,6233.68,preview\n5,03,1,6236.23,7629.83,,\n6,03,2,7631.01,8997.20,9173.93,preview\n7,04,1,9174.78,10470.90,,\n8,04,2,10471.94,11836.84,11978.87,preview\n9,05,1,11980.08,13393.79,,\n10,05,2,13397.96,14862.91,14999.66,preview\n11,06,1,15000.41,16352.47,,\n12,06,2,16353.55,17708.35,17826.31,hold\n13,07,1,17827.96,19169.59,,\n14,07,2,19170.68,20503.33,20657.67,hold\n15,08,1,20658.86,21982.73,,\n16,08,2,21984.42,23314.76,23416.83,preview\n17,09,1,23417.81,24723.86,,\n18,09,2,24725.08,26148.33,26250.74,preview\n19,10,1,26251.91,27508.28,,\n20,10,2,27509.68,29321.30,29493.83,preview\n21,11,1,29495.27,30737.47,,\n22,11,2,30738.58,32097.96,32246.40,hold\n23,12,1,32248.02,33647.62,,\n24,12,2,33649.69,35007.34,35175.16,hold\n25,13,1,35177.56,36364.05,,\n26,13,2,36365.38,37769.92,37904.10,hold\n27,14,1,37905.81,39165.10,,\n28,14,2,39166.67,40517.97,40636.88,hold\n29,15,1,40638.33,41919.47,,\n30,15,2,41921.01,43496.60,43614.61,hold\n31,16,1,43615.64,45138.02,,\n32,16,2,45138.91,46483.71,46614.18,hold\n33,17,1,46615.21,47880.72,,\n34,17,2,47882.20,49152.75,49298.23,hold\n35,18,1,49299.20,51022.76,,\n36,18,2,51023.72,52891.10,53031.95,preview\n37,19,1,53033.65,54514.58,,\n38,19,2,54516.15,55910.45,56038.68,hold\n39,20,1,56039.99,57316.34,,\n40,20,2,57317.63,58710.38,58857.82,hold\n","csvSha256":"e5dfa3a9942a1cc19a70e226455389b212b4f626eaee0710d5f488ac32ba6199","receiptId":"qr_e7b94efe482d4e7199df5d44","bundleSha256":"sha256-2b46aad67264fb58784b79c5dd4da505e1521f02a13e66c6110aa25f4f3c14e8"},"harbor-batch":{"query":"harbor batch schedule","objectId":"sha256-4e966066d95056ad6f2eca70937b2d71d4ed8799b6baf0fe427ce9c299428fa5","searchBytes":[0,1600],"getBytes":[[0,1600],[1600,1877]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.02,1705.22,,\n2,02,1,1710.87,4127.83,,\n3,03,1,4130.84,6958.66,,\n4,04,1,6984.02,8590.66,,\n5,05,1,8607.39,10402.14,,\n6,06,1,10404.67,12228.03,,\n7,07,1,12231.72,14034.36,,\n8,08,1,14036.78,15965.14,,\n9,09,1,15967.46,17805.50,,\n10,10,1,17807.28,19881.07,,\n11,11,1,19891.56,21562.91,,\n12,12,1,21564.05,23007.67,,\n13,13,1,23010.98,24798.75,,\n14,14,1,24805.37,26663.69,,\n15,15,1,26667.51,28060.13,,\n16,16,1,28064.19,29797.31,,\n17,17,1,29798.34,31165.96,,\n18,18,1,31171.20,32570.72,,\n19,19,1,32571.91,34032.58,,\n20,20,1,34033.94,35421.32,,\n21,01,2,35422.96,36846.26,37032.94,preview\n22,02,2,37033.87,38375.96,38520.61,preview\n23,03,2,38521.88,39776.15,39897.27,preview\n24,04,2,39898.92,41178.97,41379.14,preview\n25,05,2,41379.83,42718.36,42848.10,preview\n26,06,2,42849.98,44192.48,44360.22,hold\n27,07,2,44361.48,45604.93,45744.56,hold\n28,08,2,45745.61,47078.06,47211.52,preview\n29,09,2,47212.77,48542.27,48664.20,preview\n30,10,2,48665.15,50033.98,50250.24,preview\n31,11,2,50251.13,51564.61,51685.43,hold\n32,12,2,51686.77,53002.76,53125.90,hold\n33,13,2,53126.70,54470.25,54648.26,hold\n34,14,2,54651.53,56536.36,56700.15,hold\n35,15,2,56701.32,58014.29,58602.11,hold\n36,16,2,58603.99,61214.80,61582.84,hold\n37,17,2,61585.10,63088.94,63394.57,hold\n38,18,2,63396.29,65250.65,65553.26,preview\n39,19,2,65558.23,67350.53,67854.61,hold\n40,20,2,67855.70,69605.51,69795.33,hold\n","csvSha256":"145ceef2c7e17f996bfc7d4328467c603d55c0ac9fd4fa2093f96662dd412b0f","receiptId":"qr_3b6f2c1ed67e497e9a19e165","bundleSha256":"sha256-55086f518a3922d815739ff6d11c83c259566ab68a318d01c96577f5bf1040f3"},"jade-lead":{"query":"jade lead schedule","objectId":"sha256-2fbbb091ab03bca80408bed7c07f87291a09d42a1d0bc851393d8839908685db","searchBytes":[0,1600],"getBytes":[[0,1600],[1600,1618]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.02,1608.08,,\n2,01,2,1613.84,4095.93,4232.29,preview\n3,02,1,4233.28,5490.53,,\n4,03,1,5494.68,6966.65,,\n5,04,1,6977.68,8264.17,,\n6,05,1,8266.01,9653.00,,\n7,06,1,9655.93,10890.46,,\n8,07,1,10891.71,12232.46,,\n9,08,1,12239.94,13714.85,,\n10,09,1,13716.03,14962.84,,\n11,10,1,14964.08,16342.91,,\n12,11,1,16344.44,17845.28,,\n13,12,1,17846.82,19086.55,,\n14,13,1,19087.80,20379.69,,\n15,14,1,20381.01,21650.43,,\n16,15,1,21651.93,22830.18,,\n17,16,1,22831.55,24011.19,,\n18,02,2,24012.09,25210.42,25367.02,hold\n19,03,2,25367.85,26462.73,26572.90,preview\n20,04,2,26573.69,29008.23,29806.13,preview\n21,05,2,29807.78,31654.81,31886.96,preview\n22,06,2,31888.96,33504.40,33755.45,hold\n23,07,2,33756.74,35397.59,36247.57,hold\n24,08,2,36249.05,37827.37,38075.67,preview\n25,09,2,38078.15,39605.62,39764.00,hold\n26,10,2,39768.21,41323.67,41561.47,hold\n27,11,2,41563.19,43025.63,43230.82,hold\n28,12,2,43232.17,45227.61,45576.85,preview\n29,13,2,45577.61,47082.47,47191.92,hold\n30,14,2,47192.92,48386.93,48536.91,hold\n31,15,2,48537.82,49810.26,49959.95,preview\n32,16,2,49961.01,51510.84,51663.60,hold\n","csvSha256":"a6f7ace25056baf7d3950b6c30064dea7d8a44101690b7981c1603f57e24c6cc","receiptId":"qr_d662d9faf5354a049027a359","bundleSha256":"sha256-47953f48eddd52873aa2fa6a2442f2c46d34ff4a91e8e0dc59407c2ecda703d8"},"jade-paired":{"query":"jade paired schedule","objectId":"sha256-4ee82667682f5ee6375633eccbaa7efccc2b56942f80203541e3c0f473478f45","searchBytes":[0,1588],"getBytes":[[0,1588]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.02,1368.97,,\n2,01,2,1370.37,2378.50,2476.21,preview\n3,02,1,2477.51,3567.30,,\n4,02,2,3568.98,4673.50,4796.41,hold\n5,03,1,4797.37,6030.71,,\n6,03,2,6031.66,7666.42,7811.43,preview\n7,04,1,7812.35,8831.02,,\n8,04,2,8832.26,9883.32,9995.94,preview\n9,05,1,9996.85,11061.36,,\n10,05,2,11062.32,12149.99,12240.98,preview\n11,06,1,12242.40,13294.26,,\n12,06,2,13295.27,14314.34,14411.33,hold\n13,07,1,14412.47,15400.64,,\n14,07,2,15401.81,16430.05,16536.52,hold\n15,08,1,16537.98,17544.71,,\n16,08,2,17546.40,18579.74,18678.64,preview\n17,09,1,18679.61,19667.69,,\n18,09,2,19669.37,20667.62,20764.09,hold\n19,10,1,20765.23,21823.12,,\n20,10,2,21824.63,22914.58,23098.49,hold\n21,11,1,23099.57,24077.17,,\n22,11,2,24078.58,25103.23,25210.39,hold\n23,12,1,25211.52,26268.92,,\n24,12,2,26270.01,27305.37,27409.47,preview\n25,13,1,27410.51,28416.73,,\n26,13,2,28417.76,29482.40,29599.83,hold\n27,14,1,29600.64,30609.55,,\n28,14,2,30610.67,31597.32,31714.07,hold\n29,15,1,31722.01,33346.00,,\n30,15,2,33349.44,35352.70,35633.99,preview\n31,16,1,35636.16,36955.22,,\n32,16,2,36956.24,38237.36,38359.45,hold\n","csvSha256":"4a7bfa84d86835ea50e372d3ac63110ad970c3f99e07b6cf7a49e2aa8e021d75","receiptId":"qr_071d95b859dd41b78253c52a","bundleSha256":"sha256-219735cca5d99cc1a030680e306c1013ba536b6e54150b49252c5801f0776a43"},"jade-batch":{"query":"jade batch schedule","objectId":"sha256-9d57cf508be15f9683414347ee7d49c3a44e5ed9a8433aef62414fcf4ee01bca","searchBytes":[0,1595],"getBytes":[[0,1595]],"csv":"call,item,pass,sent_ms,arrived_ms,ready_ms,decision\n1,01,1,0.04,1428.04,,\n2,02,1,1432.80,2896.65,,\n3,03,1,2897.92,3943.67,,\n4,04,1,3944.75,4985.70,,\n5,05,1,4986.65,6036.22,,\n6,06,1,6037.29,8279.83,,\n7,07,1,8282.33,9458.84,,\n8,08,1,9465.18,10598.12,,\n9,09,1,10599.22,11677.31,,\n10,10,1,11678.27,12793.19,,\n11,11,1,12794.31,13842.06,,\n12,12,1,13844.21,14920.08,,\n13,13,1,14920.93,16400.65,,\n14,14,1,16401.63,17605.94,,\n15,15,1,17606.81,18695.32,,\n16,16,1,18696.42,19747.59,,\n17,01,2,19748.80,20831.60,20946.97,preview\n18,02,2,20947.85,22126.32,22255.50,hold\n19,03,2,22256.66,23688.58,24121.65,preview\n20,04,2,24123.88,25391.33,25559.54,preview\n21,05,2,25560.90,26672.17,26788.92,preview\n22,06,2,26790.01,27800.12,27920.89,hold\n23,07,2,27922.06,28954.99,29095.05,hold\n24,08,2,29096.26,30171.52,30356.45,preview\n25,09,2,30357.40,31751.16,31954.19,hold\n26,10,2,31963.55,33981.50,34122.47,hold\n27,11,2,34123.79,35247.93,35376.23,hold\n28,12,2,35377.63,36521.60,36725.52,preview\n29,13,2,36726.65,37847.17,38009.10,hold\n30,14,2,38019.71,39196.66,39305.11,hold\n31,15,2,39306.27,40439.68,40641.55,preview\n32,16,2,40643.47,41767.53,41873.79,hold\n","csvSha256":"2ff0200417997a9cd3ca5a55c8f21e2540deafc3827d3adb12ec2a05880b560a","receiptId":"qr_ac7a5a82513f41a8aa97c34d","bundleSha256":"sha256-155a11e27a04ab3891c8a0476345955f3eeb56c1996e092a11f26196625565e3"}}};
+const $ = id => document.getElementById(id)
+const node = (tag, text, css) => {
+  const el = document.createElement(tag)
+  if (text != null) el.textContent = text
+  if (css) el.className = css
+  return el
+}
+const ui = {
+  mast: ['The second preview', '第二条预览等了多久'],
+  import: ['Open a CSV', '导入 CSV 文件'],
+  story: ['Story', '故事'],
+  harbor: ['Letters from Fog Harbor', '雾港来信'],
+  jade: ['After Rain on Wangxian Bridge', '雨过望仙桥'],
+  local: ['Your file', '本地文件'],
+  schedule: ['Order of calls', '调用顺序'],
+  lead: ['Finish the first item early', '先做完第一条'],
+  paired: ['Keep each pair together', '每条连续处理两次'],
+  batch: ['Two full passes', '先全部处理一遍，再处理第二遍'],
+  item: ['Item', '修改意见'],
+  seconds: ['s', '秒'],
+  previous: ['Since last decision', '从上次处理完成算起'],
+  prior: ['Since last preview', '从上次可以预览算起'],
+  origin: ['From start', '从队列启动算起'],
+  interval: ['Where the time went', '时间用在了哪里'],
+  pass1: ['First call', '本条第一次调用'],
+  pass2: ['Second call', '本条第二次调用'],
+  other: ['Other items', '其他意见的调用'],
+  outside: ['Between calls', '调用外的间隔'],
+  finish: ['Final review', '末次返回后的处理'],
+  compare: ['What could a reader see by then?', '到这个时刻，读者能看到几条预览？'],
+  preview: ['Preview available', '可以预览'],
+  hold: ['Held for review', '等待复核'],
+  source: ['Where the numbers come from', '这些数字来自哪里'],
+  proof: ['Inspect the Knolo query and byte ranges', '查看 Knolo 查询和实际读取的字节范围'],
+  all: ['Inspect the calls', '逐次查看调用记录'],
+  save: ['Save calls', '导出调用记录'],
+  breakdown: ['Save decisions', '导出逐条分析'],
+  format: ['How to read your own trace', '怎样分析自己的记录'],
+  formatnote: [
+    'Use one serial worker. Keep a numeric item ID identical on both rows. The first pass leaves the last two fields empty. For pass two, record the decision time and write preview or hold. All times are milliseconds from a shared start with up to two decimals.',
+    '同一时间只处理一次调用。每条意见用两行记录。两行填写相同的数字编号。第一行的最后两列留空。第二行填入处理完成时间。可以预览时在末列填 preview。需要复核时填 hold。所有时间都从同一起点开始计算。单位为毫秒，最多保留两位小数。'
+  ],
+  privacy: [
+    'The example above uses the first pair from Harbor. Choose Open a CSV to replace the chart with your own data. The page reads the file in this tab and makes no network requests. Imported rows have no Knolo receipt.',
+    '上面两行来自《雾港来信》的第一条意见。点击页面顶部的“导入 CSV 文件”即可换成自己的记录。浏览器只在当前页面读取文件。页面不会上传数据。本地导入的记录没有 Knolo 回执。'
+  ],
+  footer: ['The second preview   /   Apache-2.0', '第二条预览等了多久  /  Apache-2.0'],
+  top: ['Back to top', '回到顶部'],
+  call: ['Call', '调用次序'], pass: ['Pass', '第几次处理'], sent: ['Start (ms)', '开始（毫秒）'],
+  arrived: ['Arrival (ms)', '返回（毫秒）'], ready: ['Ready (ms)', '完成（毫秒）'],
+  decision: ['Decision', '处理结果'], start: ['Queue start', '队列启动']
+}
+let zh = document.documentElement.lang.startsWith('zh')
+const query = new URLSearchParams(location.search)
+if (['en', 'zh'].includes(query.get('lang'))) zh = query.get('lang') === 'zh'
+const t = k => ui[k][zh ? 1 : 0]
+const lang = (a,b) => zh ? b : a
+const seconds = ticks => (ticks / 100000).toFixed(2)
+const millis = ticks => ms(ticks) + lang(' ms', ' 毫秒')
+const nameOf = id => lang('Item ' + id, '第 ' + id + ' 条')
+let origin = 'previous'
+let at = null
+let local = null
+let selection = '02'
+const builtins = Object.fromEntries(Object.entries(catalogue.runs).map(([key, entry]) => [key, parseCSV(entry.csv)]))
+const own = () => $('story').value === 'local'
+const key = () => $('story').value + '-' + $('order').value
+const run = () => own() ? local.run : builtins[key()]
+const files = () => own() ? [['local', local.run]] :
+    ['lead','paired','batch'].map(s => [s, builtins[$('story').value + '-' + s]])
+const cssFor = value => 'var(--' + value + ')'
+
+function labelPage() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  document.title = t('mast')
+  $('lang').textContent = zh ? 'English' : '中文'
+  for (const el of document.querySelectorAll('[data-i]')) el.textContent = t(el.dataset.i)
+  $('refs').setAttribute('aria-label', t('interval'))
+  $('cursor').setAttribute('aria-label', t('compare'))
+  $('template').textContent = catalogue.runs['harbor-lead'].csv.split('\n').slice(0, 3).join('\n')
+}
+
+function drawSlice() {
+  const r = run()
+  const x = explain(r, selection)
+  const w = windowDetail(r, selection, origin)
+  const span = w.right - w.left
+  const fromName = w.from ? nameOf(w.from.id) : t('start')
+  const fromText = w.from ? lang('after item ' + w.from.id, '从第 ' + w.from.id + ' 条完成算起') :
+    lang('from queue start', '从队列启动算起')
+  $('context').textContent = nameOf(x.id) + '   /   ' + t(x.decision)
+  $('headline').textContent = x.decision === 'preview'
+    ? lang('Time to preview ' + fromText, fromText + '，又等了多久才可以预览？')
+    : lang('Time to a hold ' + fromText, fromText + '，多久后确定需要复核？')
+  $('elapsed').textContent = seconds(span)
+  $('elapsed').classList.toggle('long', seconds(span).length > 6)
+  const a = x.first.number, b = x.second.number, n = x.between.length
+  const seq = lang('This item used calls ' + a + ' and ' + b + '. ',
+    '这条意见用了第 ' + a + ' 次和第 ' + b + ' 次调用。')
+  const count = n
+    ? lang('The worker handled ' + n + ' other ' + (n === 1 ? 'call' : 'calls') + ' in between. ',
+        '两次调用中间，模型又处理了 ' + n + ' 次其他调用。')
+    : lang('The two ran back to back. ', '两次调用紧挨着执行。')
+  const waited = lang('The second pass started ' + millis(x.wait) + ' after the first response.',
+    '第一次返回后，程序等了 ' + millis(x.wait) + ' 才发起第二次调用。')
+  $('line').textContent = seq + count + waited
+  $('left').textContent = fromName + ' · ' + millis(w.left)
+  $('right').textContent = nameOf(x.id) + ' · ' + millis(w.right)
+  for (const btn of $('refs').querySelectorAll('button')) {
+    btn.setAttribute('aria-pressed', String(origin === btn.dataset.ref))
+  }
+  $('strip').replaceChildren()
+  $('hint').textContent = lang('Choose a segment to read its start, end and duration.', '点选一段时间，即可查看起止时间和持续时长。')
+  for (const s of w.segments) {
+    const share = 100 * (s.end - s.start) / span
+    const label = s.call ? t('call') + ' ' + s.call.number + ' · ' + nameOf(s.call.id) + ' · ' +
+      t('pass') + ' ' + s.call.pass : t(s.kind)
+    const detail = label + '   /   ' + ms(s.start) + ' → ' + millis(s.end) + '   /   ' + millis(s.end - s.start)
+    const btn = node('button', share > 4 && s.call ? s.call.number : '')
+    btn.style.width = share + '%'
+    btn.style.backgroundColor = cssFor(s.kind)
+    btn.dataset.kind = s.kind
+    btn.title = detail
+    btn.setAttribute('aria-label', detail)
+    const show = () => { $('hint').textContent = detail }
+    btn.onclick = btn.onfocus = btn.onmouseenter = show
+    $('strip').append(btn)
+  }
+  $('ledger').replaceChildren()
+  for (const [category, ticks] of Object.entries(w.totals)) {
+    const block = node('div', null, 'amount')
+    const marker = node('i')
+    marker.style.background = cssFor(category)
+    const label = node('span', t(category))
+    label.prepend(marker)
+    block.append(label, node('b', ms(ticks)))
+    $('ledger').append(block)
+  }
+  $('check').textContent = Object.values(w.totals).map(ms).join(' + ') + ' = ' + millis(span)
+}
+
+function position() {
+  $('clock').textContent = seconds(at) + ' ' + t('seconds')
+  $('cursor').value = at
+  const group = files()
+  const width = Number($('cursor').max)
+  const report = []
+  group.forEach(([order, r], index) => {
+    const row = $('plot').children[index]
+    const shown = r.items.filter(x => x.at <= at && x.decision === 'preview').length
+    const held = r.items.filter(x => x.at <= at && x.decision === 'hold').length
+    row.querySelector('.past').style.width = 100 * at / width + '%'
+    row.lastElementChild.textContent = lang(shown + ' shown · ' + held + ' held', shown + ' 条可看 · ' + held + ' 条复核')
+    report.push([order, shown])
+  })
+  const hint = lang('Drag the time control to change the cutoff.', '拖动滑块可以改变查看时刻。')
+  $('readout').textContent = hint + lang(' Select a row name to inspect that run.', '点击左侧的名称可以切换记录。')
+  if (report.length === 1) $('readout').textContent = hint
+}
+
+function drawPlot() {
+  const group = files()
+  const end = Math.max(1, ...group.map(([, r]) => r.duration))
+  $('plot').replaceChildren()
+  $('cursor').max = end
+  $('max').textContent = seconds(end) + ' ' + t('seconds')
+  for (const [order, r] of group) {
+    const row = node('div', null, 'trackrow')
+    const label = node('button', t(order))
+    label.setAttribute('aria-pressed', String(own() || order === $('order').value))
+    if (own()) label.disabled = true
+    else label.onclick = () => { $('order').value = order; render(false) }
+    const path = node('div', null, 'track')
+    path.append(node('div', null, 'past'))
+    for (const x of r.items) {
+      const point = node('span', null, x.decision === 'hold' ? 'sq' : 'dot')
+      point.style.left = 100 * x.at / end + '%'
+      point.title = nameOf(x.id) + ' · ' + t(x.decision) + ' · ' + millis(x.at)
+      point.setAttribute('aria-hidden', 'true')
+      path.append(point)
+    }
+    row.append(label, path, node('span'))
+    $('plot').append(row)
+  }
+  $('scope').textContent = own()
+    ? lang('Only your current file is shown.', '这里只显示你导入的文件。')
+    : lang('Each row comes from one separate run. Readiness means the local check finished. The plot does not measure screen paint or whether the suggested edit was correct.',
+      '每一行都来自一次单独运行。程序完成本地检查后就记录时间。这里没有测量页面绘制时间。图上的圆点也不能说明改稿正确。')
+  position()
+}
+
+function drawSource() {
+  $('proof').hidden = own()
+  const r = run()
+  if (own()) {
+    $('lineage').textContent = lang('You supplied this CSV. It has no connection to the public receipts.', '记录来自你选择的本地文件。公开回执不覆盖这份文件。')
+    $('pins').textContent = ''
+  } else {
+    const data = catalogue.runs[key()]
+    const pages = data.getBytes.map(([a,b]) => '[' + a + ', ' + b + ')').join('  +  ')
+    const to = data.searchBytes[1]
+    const total = data.getBytes.at(-1)[1]
+    $('lineage').textContent = lang(
+      'One local run of Spark-X2.6-1.7B Q8_0 on Apple M5 produced ' + r.calls.length +
+      ' call records for ' + r.items.length + ' editing requests. Each request needed two responses.',
+      '这次本地运行使用了 Apple M5 和 Spark-X2.6-1.7B Q8_0 模型。' + r.items.length +
+      ' 条意见各需要两次调用。程序总共记录了 ' + r.calls.length + ' 次调用。')
+    $('proofnote').textContent = lang('The search returned ' + to + ' bytes. The full object takes ' + total +
+      ' bytes. The query receipt covers retrieval of the search result. The replay script checks every additional read against the mounted image. The timing analysis runs separately.',
+      '查询摘要有 ' + to + ' 字节。完整对象有 ' + total + ' 字节。回执记录了查询返回的范围。重放脚本另外逐段对照了知识包里的内容。时间分析单独计算。')
+    const lines = [
+      ['knolo_search', data.query], ['knolo_get', pages], ['objectId', data.objectId],
+      ['receiptId', data.receiptId], ['bundleSha256', data.bundleSha256],
+      ['byteSha256', catalogue.pin.byteSha256], ['stateRoot', catalogue.pin.stateRoot],
+      ['CSV SHA-256', data.csvSha256]
+    ]
+    $('pins').textContent = lines.map(([key,value]) => key.padEnd(16) + value).join('\n')
+  }
+  const heading = node('tr')
+  for (const k of ['call','item','pass','sent','arrived','ready','decision']) heading.append(node('th', t(k)))
+  $('thead').replaceChildren(heading)
+  $('tbody').replaceChildren()
+  const items = new Map(r.items.map(i => [i.id,i]))
+  for (const c of r.calls) {
+    const x = items.get(c.id)
+    const row = node('tr', null, c.id === selection ? 'selected' : '')
+    const link = node('button', c.id)
+    link.onclick = () => {
+      selection = c.id
+      render()
+      document.querySelector('article').scrollIntoView()
+      $('refs').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+    }
+    row.append(node('td', c.number),node('td'))
+    row.lastChild.append(link)
+    row.append(node('td', c.pass),node('td', ms(c.start)),node('td', ms(c.end)),
+      node('td', c.pass === 2 ? ms(x.at) : '—'),node('td', c.pass === 2 ? t(x.decision) : '—'))
+    $('tbody').append(row)
+  }
+}
+
+function render(resetClock = true) {
+  labelPage()
+  $('schedrow').hidden = own()
+  const r = run()
+  if (!r.items.some(x => x.id === selection)) selection = r.items[0].id
+  $('item').replaceChildren(...r.items.map(x => new Option(x.id, x.id)))
+  $('item').value = selection
+  if (resetClock || at === null) at = r.items.find(x => x.id === selection).at
+  drawSlice()
+  drawPlot()
+  drawSource()
+}
+
+function download(name, contents) {
+  const anchor = node('a')
+  const href = URL.createObjectURL(new Blob([contents], {type:'text/csv;charset=utf-8'}))
+  anchor.href = href
+  anchor.download = (own() ? 'local' : key()) + '-' + name + '.csv'
+  document.body.append(anchor)
+  anchor.click()
+  anchor.remove()
+  setTimeout(() => URL.revokeObjectURL(href), 1000)
+}
+$('story').onchange = $('order').onchange = () => render()
+$('item').onchange = () => { selection = $('item').value; render() }
+$('lang').onclick = () => { zh = !zh; render(false) }
+$('cursor').oninput = e => { at = Number(e.target.value); position() }
+for (const btn of $('refs').querySelectorAll('button')) btn.onclick = () => {
+  origin = btn.dataset.ref
+  drawSlice()
+}
+$('import').onclick = () => $('file').click()
+$('file').onchange = async e => {
+  const file = e.target.files[0]
+  if (!file) return
+  $('error').hidden = true
+  try {
+    if (file.size > 250000) throw new Error('File exceeds 250,000 bytes.')
+    const csv = await file.text()
+    const r = parseCSV(csv)
+    local = {csv, run:r}
+    const option = $('story').querySelector('[value=local]')
+    option.disabled = option.hidden = false
+    $('story').value = 'local'
+    selection = r.items[Math.min(1, r.items.length - 1)].id
+    render()
+  } catch (err) {
+    $('error').textContent = lang('File unavailable. ', '文件格式不符合要求。请查看下方示例。') + err.message
+    $('error').hidden = false
+    $('format').open = true
+  } finally {
+    e.target.value = ''
+  }
+}
+$('save').onclick = () => download('calls', own() ? local.csv : catalogue.runs[key()].csv)
+$('breakdown').onclick = () => {
+  const r = run()
+  const rows = ['item,decision,call_1,call_2,intervening_calls,pair_gap_ms,ready_ms,window,window_start_ms,window_end_ms,pass_1_ms,other_calls_ms,outside_ms,pass_2_ms,finish_ms,window_ms']
+  for (const item of r.items) {
+    const x = explain(r, item.id)
+    const w = windowDetail(r, item.id, origin)
+    rows.push([item.id, x.decision, x.first.number, x.second.number, x.between.length, ms(x.wait),
+      ms(item.at), origin, ms(w.left), ms(w.right), ...Object.values(w.totals).map(ms), ms(w.right - w.left)].join(','))
+  }
+  download('decisions', rows.join('\n') + '\n')
+}
+render()
+
+  </script>
+</body>
+</html>

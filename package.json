@@ -1,0 +1,24 @@
+{
+  "name": "knolo-preview-latency",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Use Knolo receipts and measured serial inference traces to explain when a paired decision becomes available.",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "replay": "node scripts/replay.mjs",
+    "explain": "node scripts/explain.mjs",
+    "publishable": "node scripts/release.mjs",
+    "explorer": "node scripts/explorer.mjs"
+  },
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

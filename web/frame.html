@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>The second preview</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <header>
+    <div class="mast">
+      <div class="identity"><svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><rect width="7" height="26" rx="1" fill="#bd431b"/><rect x="10" y="7" width="19" height="12" rx="1" fill="#146862"/><rect x="32" width="7" height="26" rx="1" fill="#bd431b"/></svg>
+      <strong data-i="mast"></strong></div>
+      <div class="actions"><button id="import" data-i="import"></button><input type="file" id="file" accept=".csv,text/csv" hidden><button id="lang"></button></div>
+    </div>
+  </header>
+  <main>
+    <div class="choices">
+      <label><span data-i="story"></span>
+        <select id="story">
+          <option value="harbor" data-i="harbor"></option>
+          <option value="jade" data-i="jade"></option>
+          <option value="local" data-i="local" disabled hidden></option>
+        </select>
+      </label>
+      <label id="schedrow"><span data-i="schedule"></span>
+        <select id="order">
+          <option value="lead" data-i="lead"></option>
+          <option value="paired" data-i="paired"></option>
+          <option value="batch" data-i="batch"></option>
+        </select>
+      </label>
+      <label><span data-i="item"></span><select id="item"></select></label>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <article>
+      <div class="titleRow"><div><p class="eyebrow" id="context"></p><h1 id="headline"></h1></div><div class="hero"><span class="number" id="elapsed"></span><span class="seconds" data-i="seconds"></span></div></div>
+      <p class="lead" id="line"></p>
+      <div class="refs" id="refs" role="group">
+        <button data-ref="previous" data-i="previous"></button>
+        <button data-ref="preview" data-i="prior"></button>
+        <button data-ref="origin" data-i="origin"></button>
+      </div>
+      <section aria-labelledby="interval-heading">
+        <h2 id="interval-heading" class="a11y" data-i="interval"></h2>
+        <div class="endcaps"><span id="left"></span><span id="right"></span></div>
+        <div class="strip" id="strip"></div>
+        <div id="hint" aria-live="polite"></div>
+        <div id="ledger"></div>
+        <p id="check" class="math"></p>
+      </section>
+    </article>
+    <section class="compare" aria-labelledby="compare-title">
+      <div class="subhead"><h2 id="compare-title" data-i="compare"></h2><output for="cursor" id="clock"></output></div>
+      <p id="readout"></p>
+      <div class="scale"><span>0</span><input type="range" id="cursor" min="0" step="1"><span id="max"></span></div>
+      <div id="plot"></div>
+      <div class="legend"><span class="dot"></span><span data-i="preview"></span><span class="sq"></span><span data-i="hold"></span></div>
+      <p id="scope"></p>
+    </section>
+    <section class="sources" aria-labelledby="source-title">
+      <div class="subhead"><h2 id="source-title" data-i="source"></h2>
+        <div class="actions"><button id="save" data-i="save"></button><button id="breakdown" data-i="breakdown"></button></div>
+      </div>
+      <p id="lineage"></p>
+      <details id="proof"><summary data-i="proof"></summary><p id="proofnote"></p><pre id="pins"></pre></details>
+      <details><summary data-i="all"></summary><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></details>
+      <details id="format"><summary data-i="format"></summary><p data-i="formatnote"></p>
+      <pre id="template"></pre><p data-i="privacy"></p></details>
+    </section>
+  </main>
+  <footer><span data-i="footer"></span><a href="#" data-i="top"></a></footer>
+  <script>
+/* ANALYSIS */
+const catalogue = /* SOURCE_DATA */;
+/* APP */
+  </script>
+</body>
+</html>
