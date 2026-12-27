@@ -8,16 +8,27 @@ A local editor finished its first suggestion in 3.13 seconds. The next one took 
 
 Requests 3 and 22 did **2,824.43 ms** of work on the second edit. Other requests occupied **26,082.50 ms**. Gaps and the final local review account for **201.60 ms**. The sum matches the difference between [the two ready times](traces/harbor-lead.csv#L3-L23) exactly.
 
+## Hand a slow run to a teammate
+
+Use Node.js 22.14+ and npm from the repository root. Pick a **new folder outside the checkout**. Read it back on a separate checkout or on the same computer. The reader needs only the folder and this tool. It never needs the original CSV.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run trace -- make traces/harbor-lead.csv ../slow-run
+npm run trace -- read ../slow-run
+```
+
+Open `summary.md` to see which two consecutive previews were farthest apart. The reader verifies the recorded search and citation, repeats the full MCP read, and reconstructs the report. For an independent identity check, pass the image digest from the producer as the final argument to `read`. [Input rules and an example handoff](docs/handoff.md).
+
 ## Follow the evidence
 
 This Apache-2.0 Knolo pack contains six serial runs from an interactive story editor. The scripts mount the V5 image over MCP and calculate each interval from the bytes retrieved with `knolo_get`. A search excerpt alone cuts through row 33 of the Harbor lead trace.
 
 Open [docs/index.html](docs/index.html) locally to inspect the 216 calls. Import your own [seven-column CSV](docs/method.md#use-your-own-measurements) to investigate a different serial queue. The page works offline.
 
-For receipt replay, use Node.js 22.14+ and npm from the repository root. No model, account or external inference service is required.
+After the installation above, replay the public pack locally. No model, account or external inference service is required.
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
 npm run replay
 npm run explain -- harbor lead 02
 ```

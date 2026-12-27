@@ -9,6 +9,7 @@
     "node": ">=22.14"
   },
   "scripts": {
+    "trace": "node scripts/trace.mjs",
     "replay": "node scripts/replay.mjs",
     "explain": "node scripts/explain.mjs",
     "publishable": "node scripts/release.mjs",
